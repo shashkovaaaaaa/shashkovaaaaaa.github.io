@@ -65,6 +65,8 @@
   border-radius: 50%;
   border: 1px solid var(--border-primary);
   object-fit: cover;
+  /* Ч/б, как фото в стопке (PhotoStack). */
+  filter: grayscale(1);
 }
 
 .accountText {

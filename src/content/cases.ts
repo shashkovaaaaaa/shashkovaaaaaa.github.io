@@ -44,7 +44,7 @@ export const cases: CaseMeta[] = typographDeep([
       // Ключевые слова — те же, что под заголовком кейса (content/cases/prokladovki/*.mdx, CaseHero badges).
       en: [
         'Product Design Deep Dive',
-        'B2B',
+        'B2C',
         'Marketplace',
         'Activation',
         'User flows',
@@ -60,7 +60,7 @@ export const cases: CaseMeta[] = typographDeep([
       ],
       ru: [
         'Продуктовый кейс',
-        'B2B',
+        'B2C',
         'Маркетплейс',
         'Активация',
         'Пользовательские сценарии',
@@ -76,8 +76,8 @@ export const cases: CaseMeta[] = typographDeep([
       ],
     },
     navBadges: {
-      en: ['Deep Dive', 'B2B', 'Marketplace'],
-      ru: ['Deep Dive', 'B2B', 'Маркетплейс'],
+      en: ['Deep Dive', 'B2C', 'Marketplace'],
+      ru: ['Deep Dive', 'B2C', 'Маркетплейс'],
     },
     title: {
       en: 'Redesigning Host Onboarding for a Self-Storage Marketplace',
@@ -101,7 +101,7 @@ export const cases: CaseMeta[] = typographDeep([
       // Ключевые слова — те же, что под заголовком кейса (content/cases/askezio/*.mdx, CaseHero badges).
       en: [
         'Web App Design',
-        'B2B',
+        'B2C',
         'Design system',
         'Design tokens',
         'EdTech',
@@ -115,7 +115,7 @@ export const cases: CaseMeta[] = typographDeep([
       ],
       ru: [
         'Веб-приложение',
-        'B2B',
+        'B2C',
         'Дизайн-система',
         'Дизайн-токены',
         'EdTech',
@@ -129,8 +129,8 @@ export const cases: CaseMeta[] = typographDeep([
       ],
     },
     navBadges: {
-      en: ['EdTech', 'B2B', 'MVP'],
-      ru: ['EdTech', 'B2B', 'MVP'],
+      en: ['EdTech', 'B2C', 'MVP'],
+      ru: ['EdTech', 'B2C', 'MVP'],
     },
     title: {
       en: 'Quiz and Test-builder from MVP to release',

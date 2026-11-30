@@ -12,7 +12,7 @@ export function Cta() {
 
   return (
     <section className={styles.cta} aria-labelledby="cta-title">
-      {/* <br></br> в Cta.title — ручной перенос (RU: «Обсудим вашу / следующую идею»). */}
+      {/* <br></br> в Cta.title — ручной перенос («Let’s create / something together»). */}
       <h2 id="cta-title" className={styles.title}>
         {t.rich('title', { br: () => <br /> })}
       </h2>

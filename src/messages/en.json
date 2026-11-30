@@ -7,8 +7,11 @@
   },
   "HomePage": {
     "hero": {
-      "title": "Hello, I’m Nastya.",
-      "subtitle": "I’ve been designing interfaces for 4 years.\nMostly dashboards, admin panels, tools with too many states. Not glamorous, but someone has to make them work."
+      "title": "Hello, I’m\u00a0Anastasiia.",
+      "p1": "I’ve been designing interfaces for 4+ years: <br></br>high-load products and mobile apps.",
+      "p2": "Mostly dashboards, admin panels, tools with too many states. Not glamorous, but someone has to make them work.",
+      "p3": "Scroll down to read my <works>case studies</works>.",
+      "p4": "For project inquiries,<mbr></mbr> email me at <email>st.shashkova@yandex.ru</email> or message me on <telegram>Telegram</telegram>."
     },
     "projects": {
       "moreBadges": "+{count} more",
@@ -55,8 +58,11 @@
     "prev": "Previous case",
     "next": "Next case"
   },
+  "PhotoStack": {
+    "next": "Show next photo"
+  },
   "Cta": {
-    "title": "Let’s discuss your next idea"
+    "title": "Let’s create <br></br>something together"
   },
   "Footer": {
     "name": "Anastasiia Shashkova",
@@ -72,7 +78,7 @@
   "About": {
     "metaTitle": "About me",
     "metaDescription": "Anastasiia Shashkova — product designer with 4 years of experience in B2B SaaS and digital products.",
-    "title": "Hi, I’m Anastasiia – <br></br>Product Designer with 4 years <br></br>of experience in B2B SaaS <br></br>and digital products",
+    "title": "Hi, I’m Anastasiia – <br></br>Product\u00a0Designer with 4 years <br></br>of experience in B2B SaaS <br></br>and digital products",
     "intro1": "Contributed to 40+ product and client projects. I design user flows and interfaces from research and prototyping through development handoff and design review.",
     "intro2": "I have worked on products at different stages, from launching MVPs from scratch to developing existing services and design systems. I collaborate with Product and Project Managers, developers, and marketing\u00a0teams, translating business requirements and user needs into clear\u00a0product\u00a0solutions.",
     "experience": "Experience",

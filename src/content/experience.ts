@@ -36,7 +36,7 @@ export const experience: ExperienceItem[] = typographDeep([
     letter: 'A',
     achievements: {
       en: [
-        'Designed user flows and interfaces for a B2B SaaS product, from information architecture and logic to prototypes and final UI designs.',
+        'Designed user flows and interfaces for a B2C SaaS product, from information architecture and logic to prototypes and final UI designs.',
         'Redesigned a key user journey and simplified the login experience. Designed and delivered 65+ screens in 3 months.',
         'Conducted market and competitor research, contributing to product concepts and feature development.',
         'Designed and implemented 6 new question types, expanding user scenarios and product capabilities.',
@@ -44,7 +44,7 @@ export const experience: ExperienceItem[] = typographDeep([
         'Collaborated closely with developers, accounting for technical constraints, preparing dev handoff, and conducting design reviews.',
       ],
       ru: [
-        'Проектировала пользовательские сценарии и интерфейсы B2B SaaS-продукта: от логики и структуры до прототипов и финальных макетов.',
+        'Проектировала пользовательские сценарии и интерфейсы B2C SaaS-продукта: от логики и структуры до прототипов и финальных макетов.',
         'Переработала ключевой пользовательский путь и упростила вход в систему. За 3 месяца спроектировала и внедрила 65+ экранов.',
         'Исследовала рынок и конкурентов, участвовала в поиске концепций и развитии функциональности продукта.',
         'Спроектировала и внедрила 6 новых типов вопросов, расширив пользовательские сценарии и возможности сервиса.',

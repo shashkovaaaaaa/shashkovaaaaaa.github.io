@@ -12,22 +12,14 @@
   min-height: 700px;
 }
 
-/* 40px на 390 → 80px на 768. Ширина 6.4em = 256/40 = 512/80. */
+/* Строки заданы вручную через <br> в Cta.title. Размер — от ширины экрана, чтобы самая длинная
+   строка («something together», ~9em) влезала без переноса: ~38px на 375, 80px с 768. */
 .title {
-  max-width: 6.4em;
-  font-size: clamp(var(--fs-head-3), calc(10.582vw - 1.27px), var(--fs-head-1));
+  font-size: clamp(30px, calc((100vw - 32px) / 9), var(--fs-head-1));
   line-height: var(--lh-head-3);
   letter-spacing: var(--ls-head);
   text-align: center;
   color: var(--text-primary);
-}
-
-/* RU: слова длиннее, строки заданы вручную через <br> — ширину 6.4em не ограничиваем,
-   иначе «следующую идею» не влезает в одну строку. */
-.title:lang(ru) {
-  max-width: none;
-  /* Уже 390 шрифт продолжает уменьшаться (на 360 — ~37px), чтобы строка не переносилась. */
-  font-size: clamp(32px, calc(10.582vw - 1.27px), var(--fs-head-1));
 }
 
 .buttons {

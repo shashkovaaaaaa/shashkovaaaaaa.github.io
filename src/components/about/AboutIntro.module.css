@@ -1,15 +1,14 @@
 /*
- * design/pages/work-about-*.md:
- *   mobile:  text — col gap 16 pad 80 0: заголовок Semi Bold 22 (ls −2%), текст text-secondary, фото 370×370
- *   tablet:  decision-1 — row gap 20 align center: текст 344 (col gap 30, заголовок Medium 30) + фото 364×364
- *   desktop: decision-1 — row gap 40 align center: текст 570 (col gap 30, заголовок head-3 40) + фото 590×590
- * Фото — radius 8.
+ * Figma → work-about-* / decision-1:
+ *   mobile:  фото сразу под хедером (без pad 80 из макета — владелец попросила ближе); фото над текстом через 40; заголовок Semi Bold 28/1 (ls −3%); текст 16/1.4, через 16
+ *   tablet:  фото слева от текста через 40 (текст 514); заголовок Medium 40/1; текст через 30
+ *   desktop: то же, блок шириной 800 по центру
  */
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 80px 0;
+  align-items: flex-start;
+  gap: 40px;
 }
 
 .text {
@@ -44,57 +43,29 @@
   color: var(--text-primary);
 }
 
-/* Фото: cover, radius 8, под картинкой surface-images */
-.photo {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: var(--radius-m);
-  background-color: var(--surface-images);
-}
-
-.image {
-  object-fit: cover;
-}
-
-/* Без фото: пустая квадратная ячейка без фона держит раскладку desktop/tablet; на mobile её нет. */
-.photoSlot {
-  display: none;
-  aspect-ratio: 1;
-}
-
 @media (min-width: 768px) {
   .intro {
-    display: grid;
-    grid-template-columns: 344fr 364fr;
-    align-items: center;
-    gap: 20px;
-    padding: 0;
+    flex-direction: row;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
   }
 
   .text {
+    flex: 1 1 0;
+    min-width: 0;
     gap: 30px;
   }
 
-  /* Medium 30 на 768 → head-3 40 на 1200; lh 1 (tablet 5 строк = 150, desktop 4 = 160) */
   .title {
-    font-size: clamp(30px, calc(2.315vw + 12.22px), var(--fs-head-3));
+    font-size: var(--fs-head-3);
     font-weight: var(--fw-medium);
     line-height: var(--lh-head-3);
     letter-spacing: var(--ls-head);
   }
-
-  .photoSlot {
-    display: block;
-  }
 }
 
 @media (min-width: 1200px) {
-  .intro {
-    grid-template-columns: 570fr 590fr;
-    gap: 40px;
-  }
-
   .lineBreak {
     display: inline;
   }
