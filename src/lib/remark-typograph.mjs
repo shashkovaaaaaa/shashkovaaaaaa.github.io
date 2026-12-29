@@ -1,6 +1,6 @@
 // remark-плагин для MDX кейсов: typograph() для текста и строковых пропсов компонентов
 // (title="…", items={['…']} и т. п.). Подключён в next.config.ts строкой — так требует Turbopack.
-// Заголовки (## …, пропсы и поля *title*) обрабатываются с более коротким лимитом склейки концовки.
+// В заголовках (## …, пропсы и поля *title*) и ячейках таблицы (<Table>) концовка не склеивается.
 import { isTitleKey, typograph } from './typograph.mjs';
 
 // Служебные пропсы (пути, пропорции, классы) — не текст, их не трогаем: NBSP в `ratio="2 / 1"`
@@ -11,7 +11,7 @@ const NON_TEXT_PROPS =
 /**
  * Строковые литералы внутри выражения пропса: {['…', '…']}, {[{ title: '…' }]}.
  * @param {any} node
- * @param {'text' | 'heading'} kind
+ * @param {'text' | 'heading' | 'cell'} kind
  */
 function walkEstree(node, kind) {
   if (!node || typeof node !== 'object') return;
@@ -41,7 +41,7 @@ function walkEstree(node, kind) {
 
 /**
  * @param {any} node
- * @param {'text' | 'heading'} kind
+ * @param {'text' | 'heading' | 'cell'} kind
  */
 function walk(node, kind) {
   if (node.type === 'text') {
@@ -55,7 +55,7 @@ function walk(node, kind) {
     for (const attr of node.attributes ?? []) {
       if (attr.type !== 'mdxJsxAttribute' || attr.value == null) continue;
       if (NON_TEXT_PROPS.test(attr.name)) continue;
-      const attrKind = isTitleKey(attr.name) ? 'heading' : 'text';
+      const attrKind = node.name === 'Table' ? 'cell' : isTitleKey(attr.name) ? 'heading' : 'text';
       if (typeof attr.value === 'string') {
         attr.value = typograph(attr.value, attrKind);
       } else if (attr.value.data?.estree) {

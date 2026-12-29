@@ -7,7 +7,7 @@ type CalloutProps = {
   children: ReactNode;
 };
 
-// Prokladovki → reflection: серый блок (surface/surface-images), radius 8, подпись text-third, крупный текст.
+// Prokladovki → reflection: серый блок (surface/surface-images), radius 16, подпись text-third, крупный текст.
 export function Callout({ title, children }: CalloutProps) {
   return (
     <section className={styles.callout}>

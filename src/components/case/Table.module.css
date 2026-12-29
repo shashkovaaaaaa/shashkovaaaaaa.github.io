@@ -20,6 +20,9 @@
   /* 15 + 1px границы = 16, как в макете (граница внутри строки). */
   padding: 16px 0 15px;
   vertical-align: top;
+  /* Ровные строки в узкой колонке; слово шире колонки переносится, а не наезжает на соседнюю. */
+  text-wrap: balance;
+  overflow-wrap: break-word;
   border-bottom: 1px solid var(--border-primary);
 }
 
@@ -34,7 +37,23 @@
   padding-right: 20px;
 }
 
+/* Совсем узкие телефоны: «функциональность» шире колонки — перенос по слогам (в EN всё влезает). */
+@media (max-width: 359px) {
+  .table td:lang(ru) {
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 4;
+  }
+}
+
 @media (min-width: 768px) {
+  .table :is(th, td) {
+    text-wrap: wrap;
+  }
+
+  .tail {
+    white-space: nowrap;
+  }
+
   .table :is(th, td):first-child {
     width: 360px;
     padding-right: 40px;

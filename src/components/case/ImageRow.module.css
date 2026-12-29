@@ -7,18 +7,34 @@
   gap: 16px;
 }
 
+/*
+ * Лента идёт от края до края экрана: отрицательные отступы съедают поля страницы, а внутренние
+ * возвращают их первой и последней картинке. Картинки всегда одного размера и уходят за край
+ * экрана — сама лента их не обрезает и не скругляет.
+ */
 .carousel {
+  /* Поле страницы на mobile (layout.module.css → .page). */
+  --edge: 16px;
+
   display: flex;
   overflow-x: auto;
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: var(--radius-m);
 }
 
 .carousel::-webkit-scrollbar {
   display: none;
 }
 
+/* Лента во всю ширину экрана — обводка фокуса снаружи не поместилась бы. */
+.carousel:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Размер постоянный (320 из макета) и не зависит от ширины экрана. */
 .carousel .item {
   flex: none;
   width: 320px;
@@ -35,6 +51,11 @@
     display: grid;
     grid-template-columns: repeat(var(--count), minmax(0, 1fr));
     overflow: visible;
+  }
+
+  .carousel {
+    margin-inline: 0;
+    padding-inline: 0;
   }
 
   .carousel .item {

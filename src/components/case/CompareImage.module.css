@@ -1,0 +1,72 @@
+/* Рамка — как у CaseImage (radius 16, surface-images); сверху — first, обрезанная по ручке. */
+.compare {
+  width: 100%;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.first {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+/* Вертикальная линия по всей высоте + круглая ручка по центру. */
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+.handle:focus-visible {
+  outline: none;
+}
+
+.grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-primary);
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 4px 12px rgb(0 0 0 / 0.18);
+  translate: -50% -50%;
+  transition: scale var(--transition-fast);
+}
+
+.compare:hover .grip,
+.compare[data-dragging] .grip {
+  scale: 1.08;
+}
+
+.handle:focus-visible .grip {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* На телефоне картинка маленькая: ручка меньше, тянуть можно за любое место картинки. */
+@media (max-width: 767px) {
+  .grip {
+    width: 24px;
+    height: 24px;
+  }
+
+  .grip svg {
+    width: 12px;
+    height: 12px;
+  }
+}

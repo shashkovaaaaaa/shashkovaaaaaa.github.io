@@ -9,7 +9,7 @@ export type StackPhoto = {
   alt: Record<Locale, string>;
 };
 
-// Стопка фото в хедере главной и About (Figma: Group 1, 160×200, radius 8, ч/б).
+// Стопка фото в хедере главной и About (Figma: Group 1, 160×200, radius 16, ч/б).
 // Первое — сверху; по клику верхнее уходит под низ. Новые фото — просто добавить в список.
 export const stackPhotos: StackPhoto[] = [
   {

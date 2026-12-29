@@ -1,6 +1,6 @@
 /*
  * design/pages/main-page-*.md → card-*
- *   превью 5:4 на всех экранах (desktop 610×488, tablet 728×582, mobile 358×286); radius 4
+ *   превью 5:4 на всех экранах (desktop 610×488, tablet 728×582, mobile 358×286); radius 16
  *   col gap 16; бейджи row gap 4; заголовок + описание col gap 8
  */
 .card {
@@ -12,8 +12,10 @@
 
 .thumbnail {
   overflow: hidden;
+  /* Скругление не пропадает во время зума при наведении (Safari). */
+  isolation: isolate;
   aspect-ratio: 5 / 4;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-image);
   background-color: var(--surface-images);
 }
 
@@ -49,7 +51,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-image);
 }
 
 .link:focus-visible {
@@ -59,7 +61,7 @@
 .card:has(.link:focus-visible) {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-image);
 }
 
 /* text-M-regular 16/22 на всех экранах (в макете desktop/tablet было 14/20). */

@@ -1,7 +1,7 @@
 .frame {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-image);
   background-color: var(--surface-images);
 }
 

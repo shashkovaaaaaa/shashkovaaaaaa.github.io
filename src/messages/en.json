@@ -13,8 +13,11 @@
       "p3": "Scroll down to read my <works>case studies</works>.",
       "p4": "For project inquiries,<mbr></mbr> email me at <email>st.shashkova@yandex.ru</email> or message me on <telegram>Telegram</telegram>."
     },
+    "concepts": {
+      "title": "Ideas, just to look\u00a0at",
+      "subtitle": "Nothing serious, just concepts I\u00a0made for the joy of\u00a0it"
+    },
     "projects": {
-      "moreBadges": "+{count} more",
       "title": "Projects, but with the details",
       "subtitle": "A closer look at how I think, design, and make decisions"
     }
@@ -73,7 +76,8 @@
   },
   "Case": {
     "images": "Images, scroll horizontally",
-    "decision": "Decision {index}."
+    "decision": "Decision {index}.",
+    "compare": "Drag to compare light and dark themes"
   },
   "About": {
     "metaTitle": "About me",

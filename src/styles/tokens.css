@@ -85,6 +85,8 @@
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 10px;
+  /* Все изображения и видео на всех страницах и экранах (в макете было 4 и 8 — владелец попросила 16). */
+  --radius-image: 16px;
 
   --transition-fast: 150ms ease;
   --transition-medium: 200ms ease;

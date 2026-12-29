@@ -18,8 +18,8 @@ type ImageRowProps = {
 };
 
 /*
- * images group / image: 1–3 картинки в ряд (radius 8, gap 16).
- * mobile: 3 и больше — горизонтальная лента по 320 (Supply Leader), меньше — столбиком (Askezio).
+ * images group / image: 1–3 картинки в ряд (radius 16, gap 16).
+ * mobile: 3 и больше — горизонтальная лента по 320 до краёв экрана (Supply Leader), меньше — столбиком (Askezio).
  */
 export function ImageRow({
   images,

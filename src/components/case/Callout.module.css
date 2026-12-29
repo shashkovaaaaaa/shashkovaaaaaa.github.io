@@ -1,5 +1,5 @@
 /*
- * reflection: col gap 20, radius 8, surface/surface-images.
+ * reflection: col gap 20, radius 16 (как у картинок), surface/surface-images.
  *   mobile  pad 20, заголовок head-4-mobile (Medium 24)
  *   tablet/desktop pad 40, заголовок head-4 (Semi Bold 24)
  *   текст везде 16/22 (по просьбе владельца; в макете на tablet/desktop был крупнее)
@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-image);
   background-color: var(--surface-images);
 }
 

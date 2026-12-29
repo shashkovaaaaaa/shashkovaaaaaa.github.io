@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
+import { Concepts } from '@/components/Concepts';
 import { Cta } from '@/components/Cta';
 import { Hero } from '@/components/Hero';
 import { Projects } from '@/components/Projects';
@@ -15,6 +16,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   return (
     <main>
       <Hero />
+      <Concepts />
       <Projects />
       <Cta />
     </main>

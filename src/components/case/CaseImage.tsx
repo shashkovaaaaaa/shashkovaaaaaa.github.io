@@ -16,7 +16,7 @@ export type CaseImageProps = {
   eager?: boolean;
 };
 
-// Картинка кейса: контейнер с пропорцией и radius 8, сама картинка — cover (как `fill` в Figma).
+// Картинка кейса: контейнер с пропорцией и radius 16, сама картинка — cover (как `fill` в Figma).
 export function CaseImage({ src, alt, ratio = '1', sizes, className, eager }: CaseImageProps) {
   return (
     <div

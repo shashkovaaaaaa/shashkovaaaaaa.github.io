@@ -1,6 +1,6 @@
 /*
  * first screen: desktop 1200 (заголовок head-2 60, 2 строки = 132), tablet 728 (40), mobile 370 (30);
- * col gap 30 (mobile 16); картинка 2:1, radius 8.
+ * col gap 30 (mobile 16); картинка 2:1, radius 16.
  */
 .hero {
   display: flex;

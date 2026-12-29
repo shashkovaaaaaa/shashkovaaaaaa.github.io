@@ -1,6 +1,6 @@
 /*
  * Figma → Group 1 (hero главной и About): рамка 173.56×210.67 = карточка 160×200,
- * повёрнутая на 4°; обе карточки по центру рамки: верхняя +4°, нижняя −4°. Radius 8, фото ч/б.
+ * повёрнутая на 4°; обе карточки по центру рамки: верхняя +4°, нижняя −4°. Radius 16, фото ч/б.
  */
 .stack {
   position: relative;
@@ -21,7 +21,7 @@
 .stack:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 6px;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-image);
 }
 
 .print {
@@ -34,7 +34,7 @@
   width: 160px;
   height: 200px;
   margin: -100px 0 0 -80px;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-image);
   background-color: var(--surface-images);
   transition:
     rotate 0.5s var(--spring),

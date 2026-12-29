@@ -1,7 +1,7 @@
 /*
  * Figma → cases navigation (711:1925 desktop, 711:2071 tablet, 711:1815 mobile)
  *   кнопки outlined с иконкой 18; кнопка → карточка 10; колонки через 40
- *   карточка: превью 5:4, radius 4, gap 16; бейджи → текст 12; заголовок → описание 8
+ *   карточка: превью 5:4, radius 16, gap 16; бейджи → текст 12; заголовок → описание 8
  *   текст 16/22: заголовок Medium (text-primary), описание Regular (text-secondary)
  */
 /* mobile: кнопки по краям одной строки, под ними карточка следующего кейса. */
@@ -41,8 +41,10 @@
 
 .thumbnail {
   overflow: hidden;
+  /* Скругление не пропадает во время зума при наведении (Safari). */
+  isolation: isolate;
   aspect-ratio: 5 / 4;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-image);
   background-color: var(--surface-images);
 }
 
@@ -83,7 +85,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-image);
 }
 
 .link:focus-visible {
@@ -93,7 +95,7 @@
 .card:has(.link:focus-visible) {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
-  border-radius: var(--radius-s);
+  border-radius: var(--radius-image);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
