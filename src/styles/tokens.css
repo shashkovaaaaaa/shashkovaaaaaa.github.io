@@ -17,7 +17,8 @@
 
   /* badge */
   --badge-surface: #fafafc;
-  --badge-text: var(--text-secondary);
+  /* Правило для всех бейджей сайта: на 25% контрастнее --text-secondary (владелец просила ярче). */
+  --badge-text: #4a4c50;
 
   /* button/link */
   --button-surface-link-default: var(--surface-overall);
@@ -46,6 +47,9 @@
   --icon-muted: #475569; /* иконка бургера state=1, «unofficial/mid alt» */
   --menu-surface: #fff; /* карточка мобильного меню */
   --menu-shadow: 0 6px 10px #00000014;
+  --tool-shadow: 0 2px 10px 2px #0000001f; /* плитки инструментов на «Обо мне»: чёрный 12% */
+  /* Изображения и видео на главной: отделяет их от фона (светлые обложки на белом). */
+  --media-shadow: 0 0 0 1px #20232c0d, 0 4px 20px #20232c14;
   --focus-ring: var(--text-primary);
 
   /* Типографика: размеры */
@@ -102,7 +106,7 @@
  */
 
 /* TODO: согласовать с дизайнером — тёмных значений в макете нет (одна коллекция, один режим).
-   Черновик на тех же Figma-именах: дизайнер даст значения 1:1. Алиасы (badge, button, tab) пересчитываются сами. */
+   Черновик на тех же Figma-именах: дизайнер даст значения 1:1. Алиасы (button, tab) пересчитываются сами. */
 [data-theme='dark'] {
   color-scheme: dark;
 
@@ -115,6 +119,7 @@
   --border-secondary: #34363d;
 
   --badge-surface: #1c1d21;
+  --badge-text: #ccced8; /* --text-secondary + 25% */
   --button-surface-link-hover: #1f2025;
   --button-surface-outlined-hover: #1f2025;
   --tab-button-surface-active: #2a2c32;
@@ -122,4 +127,8 @@
   --icon-muted: #9aa0ae;
   --menu-surface: #1b1c20;
   --menu-shadow: 0 6px 16px #00000066;
+  /* Чёрная плитка Claude Code сливалась бы с фоном — тонкая светлая обводка. */
+  --tool-shadow: 0 0 0 1px #ffffff1f, 0 1.333px 32px 5px #00000066;
+  /* Светло-серая обводка: чёрные Timely и Wallet сливались с тёмным фоном. */
+  --media-shadow: 0 0 0 1px #7d808b80;
 }

@@ -90,8 +90,21 @@
     display: inline;
   }
 
-  /* text: pad 0 44 */
+  /* text: pad-left 44, справа — до края (новый макет About) */
   .panelInner {
-    padding: 0 44px;
+    padding-left: 44px;
+  }
+}
+
+/* data-open="desktop": строку ещё не трогали, на широком экране она раскрыта. */
+@media (min-width: 1200px) {
+  .item[data-open='desktop'] .chevron {
+    rotate: 180deg;
+  }
+
+  .item[data-open='desktop'] .panel {
+    grid-template-rows: 1fr;
+    margin-top: 16px;
+    visibility: visible;
   }
 }

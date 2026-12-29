@@ -25,7 +25,7 @@ test('About: заголовок, опыт, метаданные, нет ошиб
 
 test('About: аккордеон — первый раскрыт, aria-expanded/aria-controls, переключение', async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto('/en/about/');
   const toggles = page.getByRole('button', { name: 'Achievements' });
   await expect(toggles).toHaveCount(4);
@@ -39,10 +39,12 @@ test('About: аккордеон — первый раскрыт, aria-expanded/a
   await expect(first).toHaveAttribute('aria-expanded', 'false');
   await expect(panel.getByText(/65\+ screens in 3 months/)).toBeHidden();
 
+  // Остальные места работы: на desktop (≥1200) раскрыты сразу, на tablet/mobile свёрнуты.
+  const desktop = testInfo.project.name.startsWith('desktop');
   const second = toggles.nth(1);
-  await expect(second).toHaveAttribute('aria-expanded', 'false');
+  await expect(second).toHaveAttribute('aria-expanded', String(desktop));
   await second.click();
-  await expect(second).toHaveAttribute('aria-expanded', 'true');
+  await expect(second).toHaveAttribute('aria-expanded', String(!desktop));
 });
 
 for (const [locale, label] of [
@@ -84,68 +86,45 @@ for (const [locale, label] of [
   });
 }
 
-// Позиция и размер текстового блока вступления до добавления фото ([x, y, ширина, высота]).
-// Фото (или пустая ячейка вместо него) не должно его сдвигать.
-const INTRO_TEXT: Record<string, Record<'en' | 'ru', number[]>> = {
-  'desktop-1280': { en: [40, 249, 570, 376], ru: [40, 229, 570, 416] },
-  'desktop-1920': { en: [360, 249, 570, 376], ru: [360, 229, 570, 416] },
-};
-
+// Стек, ключевые слова и отступы вступления — по макету work-about-* (Figma 617:750 / 617:832 / 617:914).
 for (const locale of ['en', 'ru'] as const) {
-  test(`About /${locale}/: фото или зарезервированное место, текст на прежнем месте`, async ({
-    page,
-  }, testInfo) => {
+  test(`About /${locale}/: стек, ключевые слова, отступ до опыта`, async ({ page }) => {
     await page.goto(`/${locale}/about/`);
     await page.evaluate(() => document.fonts.ready);
     const intro = page.locator('main section').first();
-    const text = intro.locator('> div').first();
-    const photo = intro.getByRole('img');
-    const hasPhoto = (await photo.count()) > 0;
 
-    const expected = INTRO_TEXT[testInfo.project.name]?.[locale];
-    if (expected) {
-      const box = await text.boundingBox();
-      expect([box!.x, box!.y, box!.width, box!.height].map(Math.round)).toEqual(expected);
-      // Блок той же высоты, что в макете (590), с фото или без.
-      expect((await intro.boundingBox())!.height).toBe(590);
+    const icons = intro.getByRole('img');
+    await expect(icons).toHaveCount(4);
+    for (const [index, name] of ['Figma', 'Claude', 'ChatGPT', 'Claude Code'].entries()) {
+      await expect(icons.nth(index)).toHaveAttribute('alt', name);
+      expect(
+        await icons.nth(index).evaluate((img: HTMLImageElement) => img.naturalWidth),
+      ).toBeGreaterThan(0);
     }
 
-    // Серого плейсхолдера нет: последняя ячейка — либо картинка, либо пустая и прозрачная.
-    const cell = intro.locator('> div').nth(1);
-    if (hasPhoto) {
-      await expect(photo).toBeVisible();
-      await expect(photo).toHaveJSProperty('complete', true);
-      expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-      await expect(photo).toHaveAttribute('loading', 'eager');
-      await expect(photo).toHaveAttribute(
-        'alt',
-        locale === 'en' ? 'Anastasiia Shashkova' : 'Анастасия Шашкова',
-      );
-      await expect(photo).toHaveCSS('object-fit', 'cover');
-      await expect(cell).toHaveCSS('border-radius', '8px');
-    } else if (await cell.isVisible()) {
-      await expect(cell).toHaveAttribute('aria-hidden', 'true');
-      await expect(cell).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-      await expect(cell).toHaveCSS('border-style', 'none');
-      await expect(cell).toHaveCSS('box-shadow', 'none');
-    }
+    const badges = intro.locator('[data-badge-list]');
+    await expect(badges.locator('li')).toHaveCount(8);
 
-    // mobile: после текста — фото через 16 или ничего (только нижний pad 80 блока).
-    if (testInfo.project.name === 'mobile-390') {
-      const textBottom = (await text.boundingBox())!.y + (await text.boundingBox())!.height;
-      const introBox = (await intro.boundingBox())!;
-      if (hasPhoto) {
-        const photoBox = (await cell.boundingBox())!;
-        expect(Math.round(photoBox.y - textBottom)).toBe(16);
-        expect(Math.round(photoBox.width)).toBe(370);
-        expect(Math.round(introBox.y + introBox.height - (photoBox.y + photoBox.height))).toBe(80);
-      } else {
-        await expect(cell).toBeHidden();
-        expect(Math.round(introBox.y + introBox.height - textBottom)).toBe(80);
-      }
-    }
+    const width = page.viewportSize()!.width;
+    const badgesBox = (await badges.boundingBox())!;
+    const titleBox = (await page.locator('#experience-title').boundingBox())!;
+    expect(Math.round(titleBox.y - badgesBox.y - badgesBox.height)).toBe(
+      width < 768 ? 40 : width < 1200 ? 60 : 80,
+    );
   });
 }
+
+test('About: иконка инструмента подпрыгивает при наведении, соседние стоят', async ({
+  page,
+}, testInfo) => {
+  test.skip(!testInfo.project.name.startsWith('desktop'), 'наведение — только с мышью');
+  await page.goto('/en/about/');
+  const tiles = page.locator('main section').first().locator('li > span:has(img)');
+  await tiles.nth(1).hover();
+  await expect(tiles.nth(1)).toHaveCSS('translate', '0px -30%');
+  await expect(tiles.nth(0)).toHaveCSS('translate', 'none');
+  await expect(tiles.nth(2)).toHaveCSS('translate', 'none');
+});
 
 test('About: ссылка «About me» из хедера/меню и смена языка', async ({ page }) => {
   await page.goto('/en/');

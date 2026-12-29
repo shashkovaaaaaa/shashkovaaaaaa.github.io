@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import buttonStyles from './Button.module.css';
 import { IconChevronDown } from './icons';
@@ -11,9 +11,18 @@ type AccordionItemProps = {
   header: ReactNode;
   // Текст кнопки-переключателя («Achievements») и её aria-label. На mobile виден только шеврон.
   toggleLabel: string;
-  defaultOpen?: boolean;
+  // 'desktop' — изначально раскрыт только на широком экране (≥1200), на mobile/tablet свёрнут.
+  defaultOpen?: boolean | 'desktop';
   children: ReactNode;
 };
+
+const DESKTOP_QUERY = '(min-width: 1200px)';
+
+function subscribeDesktop(callback: () => void) {
+  const mql = window.matchMedia(DESKTOP_QUERY);
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
 
 /*
  * design/components.md → experience: open=off / open=on.
@@ -28,17 +37,25 @@ export function AccordionItem({
   defaultOpen = false,
   children,
 }: AccordionItemProps) {
-  const [open, setOpen] = useState(defaultOpen);
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false,
+  );
+  // null — строку ещё не трогали. Пока так, 'desktop' раскрывает CSS по ширине экрана (data-open="desktop"):
+  // вид верный сразу, до загрузки скриптов, а aria-expanded догоняет при гидратации.
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const open = chosen ?? (defaultOpen === 'desktop' ? isDesktop : defaultOpen);
   const panelId = useId();
 
   const toggle = () => {
     // Выделяли текст в строке (например, копировали название) — не сворачиваем/разворачиваем.
     if (window.getSelection()?.toString()) return;
-    setOpen((v) => !v);
+    setChosen(!open);
   };
 
   return (
-    <div className={styles.item} data-open={open}>
+    <div className={styles.item} data-open={chosen ?? defaultOpen}>
       <div className={styles.row} onClick={toggle}>
         <div className={styles.header}>{header}</div>
         <button

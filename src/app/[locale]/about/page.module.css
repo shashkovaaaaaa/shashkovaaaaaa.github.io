@@ -1,9 +1,8 @@
-/* about: case content body 1200. Вступление → «Опыт»: mobile 160, tablet/desktop 120
-   (владелец попросила больше, чем в макете: было 120 и 60). */
+/* about: case content body 1200. Вступление → «Опыт»: mobile 40, tablet 60, desktop 80. */
 .body {
   display: flex;
   flex-direction: column;
-  gap: 160px;
+  gap: 40px;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -11,6 +10,12 @@
 
 @media (min-width: 768px) {
   .body {
-    gap: 120px;
+    gap: 60px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .body {
+    gap: 80px;
   }
 }

@@ -1,13 +1,12 @@
 /*
- * Figma → work-about-* / decision-1:
- *   mobile:  фото сразу под хедером (без pad 80 из макета — владелец попросила ближе); фото над текстом через 40; заголовок Semi Bold 28/1 (ls −3%); текст 16/1.4, через 16
- *   tablet:  фото слева от текста через 40 (текст 514); заголовок Medium 40/1; текст через 30
+ * Figma → work-about-* / decision-1: столбик — стек, через 40 текст (заголовок, абзацы, ключевые слова).
+ *   mobile:  сразу под хедером (без pad 40 из макета — владелец просила ближе); заголовок Semi Bold 28; внутри текста через 16
+ *   tablet:  во всю ширину (728); заголовок Medium 40/1; внутри текста через 30
  *   desktop: то же, блок шириной 800 по центру
  */
 .intro {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 40px;
 }
 
@@ -30,8 +29,13 @@
   color: var(--text-primary);
 }
 
-/* Ручные переносы в заголовке: на mobile/tablet строки переносятся сами. */
-.lineBreak {
+/* Приветствие — отдельной строкой на всех экранах. */
+.line {
+  display: block;
+}
+
+/* Второй перенос заголовка — только на desktop: на mobile/tablet строки переносятся сами. */
+.desktopBreak {
   display: none;
 }
 
@@ -49,15 +53,12 @@
 
 @media (min-width: 768px) {
   .intro {
-    flex-direction: row;
     width: 100%;
     max-width: 800px;
     margin: 0 auto;
   }
 
   .text {
-    flex: 1 1 0;
-    min-width: 0;
     gap: 30px;
   }
 
@@ -70,7 +71,7 @@
 }
 
 @media (min-width: 1200px) {
-  .lineBreak {
+  .desktopBreak {
     display: inline;
   }
 }

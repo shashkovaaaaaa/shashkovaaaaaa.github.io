@@ -22,8 +22,8 @@ export function Experience() {
           <AccordionItem
             key={item.id}
             toggleLabel={t('achievements')}
-            // В макете раскрыт первый пункт (Askezio).
-            defaultOpen={index === 0}
+            // В макете на desktop раскрыты все места работы, на tablet/mobile — только первое (Askezio).
+            defaultOpen={index === 0 || 'desktop'}
             header={
               <div className={styles.head}>
                 {item.logo ? (

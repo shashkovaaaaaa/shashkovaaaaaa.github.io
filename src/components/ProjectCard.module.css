@@ -17,6 +17,7 @@
   aspect-ratio: 5 / 4;
   border-radius: var(--radius-image);
   background-color: var(--surface-images);
+  box-shadow: var(--media-shadow);
 }
 
 .image {

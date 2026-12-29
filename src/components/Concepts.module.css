@@ -51,6 +51,7 @@
   overflow: hidden;
   border-radius: var(--radius-image);
   background-color: var(--surface-images);
+  box-shadow: var(--media-shadow);
 }
 
 .video {
